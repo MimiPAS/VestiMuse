@@ -288,6 +288,51 @@
             object-fit: cover;
         }
 
+        .outfit-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .gallery-thumb {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .gallery-thumb:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+
+        .gallery-thumb.active {
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.5);
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .view-more {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .view-more:hover {
+            color: #764ba2;
+        }
+
         .outfit-content {
             padding: 20px;
         }
@@ -678,13 +723,27 @@
                         title: 'Relaxed Weekend Look', 
                         items: 'Denim jeans + Cozy sweater + White sneakers', 
                         desc: 'Perfect for running errands or coffee with friends',
-                        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1564257577817-4785dcb8e762?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1558769132-cb1aea9c1d88?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=700&fit=crop'
+                        ]
                     },
                     { 
                         title: 'Casual Chic', 
                         items: 'Joggers + Graphic tee + Denim jacket', 
                         desc: 'Comfortable yet stylish for everyday activities',
-                        image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1506152983158-b4a74a01c721?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1544957992-20514f595d6f?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1581338834647-b0fb40704e21?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&h=700&fit=crop'
+                        ]
                     }
                 ],
                 professional: [
@@ -692,13 +751,27 @@
                         title: 'Power Professional', 
                         items: 'Tailored blazer + Dress pants + Leather loafers', 
                         desc: 'Make a strong impression in the office',
-                        image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1574015974293-817f0ebebb74?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=700&fit=crop'
+                        ]
                     },
                     { 
                         title: 'Smart Business Casual', 
                         items: 'Button-up shirt + Chinos + Oxford shoes', 
                         desc: 'Professional yet approachable',
-                        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1556157382-97eda2d62296?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&h=700&fit=crop'
+                        ]
                     }
                 ],
                 trendy: [
@@ -706,13 +779,27 @@
                         title: 'Street Style Edge', 
                         items: 'Oversized hoodie + Leather pants + Chunky boots', 
                         desc: 'On-trend and Instagram-ready',
-                        image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1550614000-4895a10e1bfd?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1616847043971-0b0c88100963?w=500&h=700&fit=crop'
+                        ]
                     },
                     { 
                         title: 'Fashion Forward', 
                         items: 'Statement blazer + Wide-leg pants + Platform sneakers', 
                         desc: 'Bold choices that turn heads',
-                        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1467043153537-a4fba2cd39ef?w=500&h=700&fit=crop'
+                        ]
                     }
                 ],
                 elegant: [
@@ -720,13 +807,27 @@
                         title: 'Timeless Elegance', 
                         items: 'Silk blouse + Midi skirt + Pointed heels', 
                         desc: 'Sophisticated and refined',
-                        image: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1485230405346-71acb9518d9c?w=500&h=700&fit=crop'
+                        ]
                     },
                     { 
                         title: 'Classic Grace', 
                         items: 'Tailored dress + Pearl accessories + Pumps', 
                         desc: 'Eternally chic',
-                        image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1514315384763-ba401779410f?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1505022610485-0249ba5b3675?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1583744999100-16063e51cb0e?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1521676259650-675b5bfec1ae?w=500&h=700&fit=crop'
+                        ]
                     }
                 ],
                 sporty: [
@@ -734,13 +835,27 @@
                         title: 'Athletic Athleisure', 
                         items: 'Performance leggings + Sports bra + Running shoes', 
                         desc: 'Gym to street style',
-                        image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1518310952931-b1de897abd40?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=500&h=700&fit=crop'
+                        ]
                     },
                     { 
                         title: 'Active Comfort', 
                         items: 'Track pants + Athletic tank + Training shoes', 
                         desc: 'Ready for any workout',
-                        image: 'https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1522898467493-49726bf28798?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1550852182-5cfb86949dcc?w=500&h=700&fit=crop'
+                        ]
                     }
                 ],
                 bohemian: [
@@ -748,13 +863,27 @@
                         title: 'Boho Chic', 
                         items: 'Flowy maxi dress + Fringe vest + Sandals', 
                         desc: 'Free-spirited and relaxed',
-                        image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1558682596-dea9bf84c219?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1566206091558-7f218b696731?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1496449903678-68ddcb189a24?w=500&h=700&fit=crop'
+                        ]
                     },
                     { 
                         title: 'Festival Ready', 
                         items: 'Wide-leg pants + Crochet top + Statement jewelry', 
                         desc: 'Artistic and unique',
-                        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=700&fit=crop'
+                        images: [
+                            'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1494955464529-790512c65305?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1467632499275-7a693a761056?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1457131760772-7017c6180f05?w=500&h=700&fit=crop',
+                            'https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=500&h=700&fit=crop'
+                        ]
                     }
                 ]
             };
@@ -776,7 +905,14 @@
                     desc: 'Layer your lighter pieces for a fresh spring look. Try pairing contrasting textures.',
                     tags: ['Wardrobe', 'Mix & Match', 'Creative'],
                     shopping: 'Add: Statement belt or scarf',
-                    image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&h=700&fit=crop'
+                    images: [
+                        'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&h=700&fit=crop'
+                    ]
                 },
                 {
                     title: '💼 Professional Power',
@@ -784,7 +920,14 @@
                     desc: 'Your structured pieces work perfectly together. Add minimal accessories.',
                     tags: ['Professional', 'Polished', 'Wardrobe'],
                     shopping: 'Add: Classic watch or leather bag',
-                    image: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&h=700&fit=crop'
+                    images: [
+                        'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1574015974293-817f0ebebb74?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=700&fit=crop'
+                    ]
                 },
                 {
                     title: '✨ Evening Elegance',
@@ -792,7 +935,14 @@
                     desc: 'Elevate your basics with the right combinations and accessories.',
                     tags: ['Evening', 'Elegant', 'Wardrobe'],
                     shopping: 'Add: Statement jewelry or heels',
-                    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=700&fit=crop'
+                    images: [
+                        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1485230405346-71acb9518d9c?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&h=700&fit=crop',
+                        'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&h=700&fit=crop'
+                    ]
                 }
             ];
         }
@@ -801,15 +951,24 @@
             const suggestions = document.getElementById('outfitSuggestions');
             suggestions.innerHTML = '';
 
-            outfits.forEach(outfit => {
+            outfits.forEach((outfit, index) => {
                 const card = document.createElement('div');
                 card.className = 'outfit-card';
+                const cardId = `outfit-${index}`;
+                
                 card.innerHTML = `
-                    <div class="outfit-image">
-                        <img src="${outfit.image}" alt="${outfit.title}" onerror="this.parentElement.innerHTML='<div style=\'color:white;font-size:4em;\'>👗</div>'">
+                    <div class="outfit-image" id="main-${cardId}">
+                        <img src="${outfit.images[0]}" alt="${outfit.title}" onerror="this.parentElement.innerHTML='<div style=\'color:white;font-size:4em;\'>👗</div>'">
                     </div>
                     <div class="outfit-content">
                         <div class="outfit-title">${outfit.title}</div>
+                        <div class="outfit-gallery">
+                            ${outfit.images.slice(0, 6).map((img, i) => `
+                                <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="changeMainImage('${cardId}', '${img}', this)">
+                                    <img src="${img}" alt="Style ${i + 1}">
+                                </div>
+                            `).join('')}
+                        </div>
                         <div class="outfit-items">
                             <strong>The Look:</strong>
                             ${outfit.items}
@@ -825,6 +984,19 @@
                 `;
                 suggestions.appendChild(card);
             });
+        }
+
+        function changeMainImage(cardId, newImage, thumbElement) {
+            const mainImage = document.querySelector(`#main-${cardId} img`);
+            if (mainImage) {
+                mainImage.src = newImage;
+            }
+            
+            const card = thumbElement.closest('.outfit-card');
+            card.querySelectorAll('.gallery-thumb').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            thumbElement.classList.add('active');
         }
     </script>
 </body>
